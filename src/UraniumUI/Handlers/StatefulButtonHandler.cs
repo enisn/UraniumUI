@@ -33,13 +33,13 @@ public class StatefulButtonHandler : ButtonHandler
     {
         if (VirtualView is Microsoft.Maui.Controls.View element)
         {
-            GoToStateIfConnected(element, CommonStates.Normal);
+            GoToStateIfConnected(element, element.IsEnabled ? CommonStates.Normal : CommonStates.Disabled);
         }
     }
 
     private void GoToStateIfConnected(Microsoft.Maui.Controls.View element, string state)
     {
-        if (element.Handler == this && PlatformView is not null)
+        if (element.Handler == this)
         {
             GoToState(element, state);
         }
@@ -75,7 +75,6 @@ public class StatefulButtonHandler : ButtonHandler
     {
         platformView.Touch -= OnTouch;
         DisconnectVirtualViewEvents();
-        ResetState();
         base.DisconnectHandler(platformView);
     }
 
@@ -120,7 +119,6 @@ public class StatefulButtonHandler : ButtonHandler
     protected override void DisconnectHandler(UIButton platformView)
     {
         DisconnectVirtualViewEvents();
-        ResetState();
         base.DisconnectHandler(platformView);
     }
 
@@ -220,7 +218,6 @@ public class StatefulButtonHandler : ButtonHandler
             pointerReleasedHandler);
 
         DisconnectVirtualViewEvents();
-        ResetState();
         base.DisconnectHandler(platformView);
     }
 

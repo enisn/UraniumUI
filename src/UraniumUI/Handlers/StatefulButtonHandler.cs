@@ -33,7 +33,7 @@ public class StatefulButtonHandler : ButtonHandler
     {
         if (VirtualView is Microsoft.Maui.Controls.View element)
         {
-            GoToStateIfConnected(element, CommonStates.Normal);
+            GoToStateIfConnected(element, element.IsEnabled ? CommonStates.Normal : CommonStates.Disabled);
         }
     }
 

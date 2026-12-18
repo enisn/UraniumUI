@@ -13,7 +13,7 @@ public class AutoCompleteTextField : InputField
 {
     private bool _clearTapped;
 
-    public AutoCompleteView AutoCompleteView => this.FindByViewQueryIdInVisualTreeDescendants<AutoCompleteView>("AutoCompleteView");
+    public AutoCompleteView AutoCompleteView => Content as AutoCompleteView;
 
     public override View Content { get; set; } = new AutoCompleteView
     {

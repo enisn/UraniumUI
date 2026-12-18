@@ -39,6 +39,26 @@ internal static class ForwardedProperties
         return notForwarded;
     }
 
+    /// <summary>The properties whose non-default value, set by an implicit style in the application's resources, does not reach the inner view of a field created after it.</summary>
+    public static List<string> NotReachingFromAppWideStyle<TField, TInner>(Func<TField, TInner> inner)
+        where TField : BindableObject, new()
+        where TInner : BindableObject
+    {
+        var notForwarded = new List<string>();
+        foreach (var (fieldProperty, innerProperty) in Of<TField, TInner>())
+        {
+            var value = NonDefaultValue(fieldProperty);
+            Application.Current.Resources[typeof(TField).FullName] = new Style(typeof(TField)) { Setters = { new Setter { Property = fieldProperty, Value = value } } };
+            var innerView = inner(new TField());
+            if (!Equals(innerView.GetValue(innerProperty), value))
+            {
+                notForwarded.Add($"{fieldProperty.PropertyName}: {innerView.GetValue(innerProperty)} instead of {value}");
+            }
+        }
+
+        return notForwarded;
+    }
+
     /// <summary>A value of the property's type that differs from its default; a new type fails here until it gets one.</summary>
     private static object NonDefaultValue(BindableProperty property) => property.DefaultValue switch
     {

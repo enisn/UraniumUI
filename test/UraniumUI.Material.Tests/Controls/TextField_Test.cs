@@ -928,6 +928,12 @@ public class TextField_Test
     }
 
     [Fact]
+    public void ForwardedProperties_FromAnAppWideStyle_ReachTheEntry()
+    {
+        ForwardedProperties.NotReachingFromAppWideStyle<TextField, Entry>(control => control.EntryView).ShouldBeEmpty();
+    }
+
+    [Fact]
     public void SelectionHighlightColor_Changed_ReachesTheEntry()
     {
         var control = AnimationReadyHandler.Prepare(new TextField());

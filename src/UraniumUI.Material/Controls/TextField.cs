@@ -15,7 +15,7 @@ namespace UraniumUI.Material.Controls;
 [ContentProperty(nameof(Validations))]
 public partial class TextField : InputField
 {
-    public EntryView EntryView => this.FindByViewQueryIdInVisualTreeDescendants<EntryView>("EntryView");
+    public EntryView EntryView => Content as EntryView;
 
     protected override bool IsContentReadOnly => IsReadOnly;
 

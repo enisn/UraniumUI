@@ -12,6 +12,16 @@ public class AutoCompleteTextField_Test
     }
 
     [Fact]
+    public void Threshold_FromAnAppWideStyle_ReachesTheAutoCompleteView()
+    {
+        Application.Current.Resources.Add(new Style(typeof(AutoCompleteTextField)) { Setters = { new Setter { Property = AutoCompleteTextField.ThresholdProperty, Value = 5 } } });
+
+        var control = new AutoCompleteTextField();
+
+        control.AutoCompleteView.Threshold.ShouldBe(5);
+    }
+
+    [Fact]
     public void Text_BindingForInitialization_FromSource()
     {
         var control = AnimationReadyHandler.Prepare(new AutoCompleteTextField());
